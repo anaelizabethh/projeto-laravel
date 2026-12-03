@@ -41,6 +41,34 @@
                     @csrf
                     <input type="hidden" name="school_class_id" value="{{ $selectedClass->id }}">
                     <input type="hidden" name="attendance_date" value="{{ $attendanceDate }}">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label" for="subject_id">Matéria <span class="text-secondary fw-normal">(ausências detalhadas)</span></label>
+                            <select class="form-select" id="subject_id" name="subject_id">
+                                <option value="">Não informar</option>
+                                @foreach ($selectedClass->subjects as $subject)
+                                    <option value="{{ $subject->id }}">{{ $subject->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="trimester">Trimestre</label>
+                            <select class="form-select" id="trimester" name="trimester">
+                                <option value="">Não informar</option>
+                                <option value="1">1º trimestre</option>
+                                <option value="2">2º trimestre</option>
+                                <option value="3">3º trimestre</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="absence_type">Tipo da ausência</label>
+                            <select class="form-select" id="absence_type" name="absence_type">
+                                <option value="">Não informar</option>
+                                <option value="justificada">Falta justificada (FJ)</option>
+                                <option value="nao_justificada">Falta não justificada (FNJ)</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="table-responsive">
                         <table class="table admin-table align-middle">
                             <thead><tr><th>Aluno</th><th class="text-center">Presente</th><th class="text-center">Ausente</th></tr></thead>

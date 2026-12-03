@@ -144,10 +144,12 @@ class SubjectController extends Controller
             ],
             'name' => ['required', 'string', 'max:120'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'category' => ['sometimes', 'nullable', 'string', 'in:formacao_geral_basica,itinerarios_formativos'],
         ], [
             'code.required' => 'Informe o código da disciplina.',
             'code.unique' => 'Este código já está cadastrado.',
             'name.required' => 'Informe o nome da disciplina.',
+            'category.required' => 'Selecione a categoria da matéria.',
         ]);
     }
 }

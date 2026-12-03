@@ -33,6 +33,16 @@
             @error('assessment')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="col-md-3">
+            <label class="form-label" for="trimester">Trimestre</label>
+            <select class="form-select @error('trimester') is-invalid @enderror" id="trimester" name="trimester" required>
+                <option value="">Selecione</option>
+                @foreach ([1 => '1º trimestre', 2 => '2º trimestre', 3 => '3º trimestre'] as $number => $label)
+                    <option value="{{ $number }}" @selected((string) old('trimester', $grade->trimester ?? '') === (string) $number)>{{ $label }}</option>
+                @endforeach
+            </select>
+            @error('trimester')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+        <div class="col-md-3">
             <label class="form-label" for="score">Nota (0 a 10)</label>
             <input class="form-control @error('score') is-invalid @enderror" id="score" name="score" type="number" min="0" max="10" step="0.01" value="{{ old('score', $grade->score ?? '') }}" required>
             @error('score')<div class="invalid-feedback">{{ $message }}</div>@enderror

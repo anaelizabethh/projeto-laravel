@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use Database\Seeders\DemoStudentSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -14,6 +15,35 @@ use Tests\TestCase;
 class EduConnectAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_demo_student_account_redirects_to_academic_panel(): void
+    {
+        $this->seed(DemoStudentSeeder::class);
+
+        $this->post(route('login.store'), [
+            'email' => 'ana.clara@educonnect.com',
+            'password' => 'clara123',
+        ])
+            ->assertRedirect(route('student.dashboard'));
+
+        $student = User::where('email', 'ana.clara@educonnect.com')->firstOrFail();
+        $this->assertAuthenticatedAs($student);
+        $this->assertSame(UserRole::Student, $student->role);
+        $this->assertTrue($student->studentProfile()->where('registration_number', '3879822')->exists());
+
+        $this->get(route('student.dashboard'))
+            ->assertOk()
+            ->assertSee('Olá, Ana!')
+            ->assertSee('3879822')
+            ->assertSee('TDS2IN-B')
+            ->assertSee('Ensino Médio - Técnico em Desenvolvimento de Sistemas')
+            ->assertSee('2026')
+            ->assertSee('2º Ano do Ensino Médio')
+            ->assertSee('Integral')
+            ->assertSee('95%')
+            ->assertSee('5%')
+            ->assertSee('Faltas por matéria e trimestre');
+    }
 
     public function test_landing_and_authentication_pages_are_available_to_guests(): void
     {

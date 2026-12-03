@@ -9,6 +9,11 @@ class StudentProfile extends Model
 {
     protected $fillable = [
         'registration_number',
+        'course',
+        'grade_level',
+        'shift',
+        'attendance_frequency',
+        'absence_percentage',
         'phone',
         'date_of_birth',
         'address',
@@ -18,6 +23,8 @@ class StudentProfile extends Model
     {
         return [
             'date_of_birth' => 'date',
+            'attendance_frequency' => 'decimal:2',
+            'absence_percentage' => 'decimal:2',
         ];
     }
 

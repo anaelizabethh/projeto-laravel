@@ -47,6 +47,11 @@ class StudentController extends Controller
             $student->save();
             $student->studentProfile()->create(Arr::only($attributes, [
                 'registration_number',
+                'course',
+                'grade_level',
+                'shift',
+                'attendance_frequency',
+                'absence_percentage',
                 'phone',
                 'date_of_birth',
                 'address',
@@ -91,6 +96,11 @@ class StudentController extends Controller
             $student->update(Arr::only($attributes, ['name', 'email']));
             $student->studentProfile()->updateOrCreate([], Arr::only($attributes, [
                 'registration_number',
+                'course',
+                'grade_level',
+                'shift',
+                'attendance_frequency',
+                'absence_percentage',
                 'phone',
                 'date_of_birth',
                 'address',
@@ -137,6 +147,11 @@ class StudentController extends Controller
                 Rule::unique('student_profiles', 'registration_number')
                     ->ignore($student?->studentProfile?->id),
             ],
+            'course' => ['nullable', 'string', 'max:160'],
+            'grade_level' => ['nullable', 'string', 'max:80'],
+            'shift' => ['nullable', 'string', 'max:30'],
+            'attendance_frequency' => ['nullable', 'numeric', 'between:0,100'],
+            'absence_percentage' => ['nullable', 'numeric', 'between:0,100'],
             'phone' => ['nullable', 'string', 'max:30'],
             'date_of_birth' => ['nullable', 'date', 'before:today'],
             'address' => ['nullable', 'string', 'max:255'],

@@ -28,6 +28,26 @@
             @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="col-md-6">
+            <label class="form-label" for="course">Curso <span class="text-secondary fw-normal">(opcional)</span></label>
+            <input class="form-control" id="course" name="course" value="{{ old('course', $profile?->course) }}" maxlength="160">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="grade_level">Ano escolar <span class="text-secondary fw-normal">(opcional)</span></label>
+            <input class="form-control" id="grade_level" name="grade_level" value="{{ old('grade_level', $profile?->grade_level) }}" maxlength="80">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="shift">Turno <span class="text-secondary fw-normal">(opcional)</span></label>
+            <input class="form-control" id="shift" name="shift" value="{{ old('shift', $profile?->shift) }}" maxlength="30">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="attendance_frequency">Frequência escolar (%)</label>
+            <input class="form-control" id="attendance_frequency" name="attendance_frequency" type="number" min="0" max="100" step="0.01" value="{{ old('attendance_frequency', $profile?->attendance_frequency) }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="absence_percentage">Percentual de ausência (%)</label>
+            <input class="form-control" id="absence_percentage" name="absence_percentage" type="number" min="0" max="100" step="0.01" value="{{ old('absence_percentage', $profile?->absence_percentage) }}">
+        </div>
+        <div class="col-md-6">
             <label class="form-label" for="date_of_birth">Data de nascimento <span class="text-secondary fw-normal">(opcional)</span></label>
             <input class="form-control @error('date_of_birth') is-invalid @enderror" id="date_of_birth" name="date_of_birth" type="date" value="{{ old('date_of_birth', $profile?->date_of_birth?->format('Y-m-d')) }}">
             @error('date_of_birth')<div class="invalid-feedback">{{ $message }}</div>@enderror

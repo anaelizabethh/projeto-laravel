@@ -13,6 +13,7 @@ class Grade extends Model
         'recorded_by',
         'updated_by',
         'assessment',
+        'trimester',
         'score',
         'assessed_at',
     ];
@@ -21,6 +22,7 @@ class Grade extends Model
     {
         return [
             'score' => 'decimal:2',
+            'trimester' => 'integer',
             'assessed_at' => 'date',
         ];
     }

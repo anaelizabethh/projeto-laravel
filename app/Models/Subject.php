@@ -12,6 +12,7 @@ class Subject extends Model
         'code',
         'name',
         'description',
+        'category',
     ];
 
     public function classes(): BelongsToMany

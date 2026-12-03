@@ -33,7 +33,7 @@ class AttendanceController extends Controller
         ]);
 
         $selectedClass = isset($filters['school_class_id'])
-            ? SchoolClass::with('students.studentProfile')->findOrFail($filters['school_class_id'])
+            ? SchoolClass::with(['students.studentProfile', 'subjects'])->findOrFail($filters['school_class_id'])
             : null;
         $attendanceDate = $filters['attendance_date'] ?? today()->toDateString();
         $existingRecords = $selectedClass
@@ -58,6 +58,9 @@ class AttendanceController extends Controller
             'attendance_date' => ['required', 'date', 'before_or_equal:today'],
             'attendance' => ['required', 'array'],
             'attendance.*' => ['required', 'in:0,1'],
+            'subject_id' => ['nullable', 'integer', 'exists:subjects,id'],
+            'trimester' => ['nullable', 'integer', 'between:1,3'],
+            'absence_type' => ['nullable', 'in:justificada,nao_justificada'],
         ], [
             'attendance_date.before_or_equal' => 'A frequência não pode ser registrada para uma data futura.',
             'attendance.required' => 'Marque a presença ou ausência de cada aluno.',
@@ -90,6 +93,11 @@ class AttendanceController extends Controller
                     ]);
                 }
                 $record->is_present = $status === '1';
+                $record->subject_id = $attributes['subject_id'] ?? null;
+                $record->trimester = $attributes['trimester'] ?? null;
+                $record->absence_type = $status === '0'
+                    ? ($attributes['absence_type'] ?? null)
+                    : null;
                 if ($record->exists) {
                     $record->updated_by = auth()->id();
                 } else {

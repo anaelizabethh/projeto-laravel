@@ -132,6 +132,7 @@ class GradeController extends Controller
                 'exists:users,id,role,'.UserRole::Student->value,
             ],
             'assessment' => ['required', 'string', 'max:120'],
+            'trimester' => ['sometimes', 'nullable', 'integer', 'between:1,3'],
             'score' => ['required', 'numeric', 'between:0,10'],
             'assessed_at' => ['required', 'date', 'before_or_equal:today'],
         ], [
